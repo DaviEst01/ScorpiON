@@ -3,35 +3,95 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta author="Federais da baguncinha">
+    <meta name="author" content="Federais da baguncinha">
+    <meta name="description" content="ScorpiON: identifique escorpiões, encontre hospitais com soro e saiba o que fazer em caso de picada.">
     <title>ScorpiON</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
-        <img src="imagens/logo.png">
-        <h1>ScorpiON</h1>
+        <div class="marca">
+            <img src="imagens/logo.png" alt="Logo do ScorpiON: escorpião dentro de um escudo">
+            <h1>ScorpiON</h1>
+        </div>
         <h3>O perigo é silencioso, mas a nossa proteção é implacável</h3>
     </header>
+
     <main>
-        <div id="ini">
-            <h5>Em caso de emergência, Ligue!</h5>
-            <h5>SAMU: 192</h5>
-            <h5>Bombeiros: 193</h5>
-        </div>
-        <div id="hospital">
-            <h5>Localizador de hospital</h5>
-        </div>
-        <div id="prisocorro">
-            <h5>Primeiros socorros</h5>
-        </div>
-        <div id="catalogo">
-            <h5>Catálogo</h5>
-        </div>
+        <section id="ini" aria-label="Telefones de emergência">
+            <h5>Em caso de emergência, ligue!</h5>
+            <div class="telefones">
+                <a href="tel:192"><strong>192</strong> SAMU</a>
+                <a href="tel:193"><strong>193</strong> Bombeiros</a>
+            </div>
+        </section>
+
+        <section id="identificar">
+            <h2>Identifique o escorpião</h2>
+            <p>Tire uma foto ou envie uma imagem. Nossa IA indica a espécie e mostra os hospitais mais próximos.</p>
+            <label class="upload" for="foto">
+                <span id="textoUpload">Escolher foto do escorpião</span>
+            </label>
+            <input type="file" id="foto" accept="image/*" hidden>
+            <img id="previa" alt="Prévia da foto enviada" hidden>
+            <button id="btnIdentificar" type="button" disabled>Identificar espécie</button>
+            <div id="resultado" role="status" hidden></div>
+        </section>
+
+        <section id="hospital">
+            <h2>Hospitais com soro antiescorpiônico</h2>
+            <p>Veja no mapa as unidades mais próximas de você que podem tratar a picada.</p>
+            <button id="btnHospital" type="button">Localizar hospital mais próximo</button>
+        </section>
+
+        <section id="prisocorro">
+            <h2>Primeiros socorros</h2>
+            <p>Foi picado? Mantenha a calma e siga estes passos enquanto procura atendimento.</p>
+            <div class="colunas">
+                <div class="fazer">
+                    <h4>O que fazer</h4>
+                    <ul>
+                        <li>Ligue para o SAMU (192) ou vá ao hospital imediatamente.</li>
+                        <li>Lave o local com água e sabão.</li>
+                        <li>Mantenha a pessoa em repouso.</li>
+                        <li>Use compressa morna para aliviar a dor.</li>
+                        <li>Se possível, leve o escorpião (mesmo morto) ou uma foto dele.</li>
+                        <li>Crianças e idosos correm mais risco: procure ajuda com urgência.</li>
+                    </ul>
+                </div>
+                <div class="nao-fazer">
+                    <h4>O que não fazer</h4>
+                    <ul>
+                        <li>Não faça torniquete ou garrote.</li>
+                        <li>Não corte nem esprema o local da picada.</li>
+                        <li>Não aplique café, folhas, álcool ou outras substâncias.</li>
+                        <li>Não ofereça bebidas alcoólicas.</li>
+                        <li>Não espere os sintomas piorarem para buscar ajuda.</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="aviso">Este conteúdo é informativo e não substitui o atendimento médico.</p>
+        </section>
+
+        <section id="catalogo">
+            <h2>Catálogo de espécies</h2>
+            <p>Conheça os escorpiões mais comuns e saiba como diferenciá-los.</p>
+            <button type="button">Ver catálogo</button>
+        </section>
     </main>
+
     <footer>
+        <p>ScorpiON · Federais da baguncinha</p>
         <div id="camera">
-            <img src="imagens/camera.png">
+            <button type="button" id="btnCamera" aria-label="Tirar foto do escorpião">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 8h3l2-3h6l2 3h3v11H4z"/>
+                    <circle cx="12" cy="13" r="3.5"/>
+                </svg>
+            </button>
         </div>
     </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>
