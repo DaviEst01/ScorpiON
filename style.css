@@ -1,0 +1,158 @@
+:root {
+    --preto: #000;
+    --grafite: #16161a;
+    --borda: #2c2c33;
+    --osso: #f2efe8;
+    --cinza: #b4b2ab;
+    --ambar: #f0b429;
+    --alerta: #d62828;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: Georgia, "Times New Roman", serif;
+    background: var(--preto);
+    color: var(--osso);
+    line-height: 1.6;
+    padding-bottom: 90px;
+}
+
+h1, h2, h3, h4, h5, button, .telefones { font-family: "Trebuchet MS", Arial, sans-serif; }
+
+/* Cabeçalho */
+header { text-align: center; padding: 40px 20px 24px; }
+
+.marca {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+.marca img { width: 84px; height: auto; }
+
+h1 { font-size: 3rem; letter-spacing: 1px; }
+
+header h3 {
+    color: var(--ambar);
+    font-weight: normal;
+    font-size: 1.05rem;
+    max-width: 460px;
+    margin: 12px auto 0;
+}
+
+/* Conteúdo */
+main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+section {
+    background: var(--grafite);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    padding: 24px;
+}
+
+h2 { font-size: 1.35rem; margin-bottom: 8px; }
+section p { color: var(--cinza); margin-bottom: 16px; }
+
+/* Emergência */
+#ini { border-color: var(--alerta); text-align: center; }
+#ini h5 { font-size: 1rem; margin-bottom: 12px; }
+
+.telefones { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+.telefones a {
+    background: var(--alerta);
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 1rem;
+}
+
+.telefones strong { font-size: 1.5rem; margin-right: 6px; }
+
+/* Botões */
+button, .upload {
+    display: inline-block;
+    background: var(--ambar);
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 22px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover, .upload:hover { background: #ffc94d; }
+button:disabled { background: var(--borda); color: var(--cinza); cursor: not-allowed; }
+
+button:focus-visible, .upload:focus-within, a:focus-visible {
+    outline: 3px solid var(--osso);
+    outline-offset: 3px;
+}
+
+/* Identificação */
+.upload { margin-right: 8px; }
+
+#previa {
+    display: block;
+    max-width: 100%;
+    max-height: 280px;
+    border-radius: 8px;
+    margin: 16px 0;
+}
+
+#btnIdentificar { margin-top: 12px; }
+
+#resultado {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-left: 4px solid var(--ambar);
+    background: var(--preto);
+    border-radius: 0 8px 8px 0;
+}
+
+/* Primeiros socorros */
+.colunas { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.colunas > div { background: var(--preto); border-radius: 8px; padding: 16px; }
+.fazer { border-top: 3px solid var(--ambar); }
+.nao-fazer { border-top: 3px solid var(--alerta); }
+
+h4 { margin-bottom: 8px; }
+ul { padding-left: 18px; }
+li { margin-bottom: 6px; font-size: 0.95rem; }
+
+.aviso { font-size: 0.85rem; margin: 16px 0 0; }
+
+/* Rodapé e câmera */
+footer { text-align: center; color: var(--cinza); font-size: 0.85rem; padding: 32px 20px; }
+
+#camera { position: fixed; bottom: 20px; right: 20px; }
+
+#camera button {
+    width: 64px;
+    height: 64px;
+    padding: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+}
+
+/* Celular */
+@media (max-width: 600px) {
+    h1 { font-size: 2.2rem; }
+    .marca img { width: 64px; }
+    .colunas { grid-template-columns: 1fr; }
+}
